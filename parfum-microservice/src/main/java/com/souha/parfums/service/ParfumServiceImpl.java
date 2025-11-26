@@ -18,16 +18,21 @@ public class ParfumServiceImpl  implements ParfumService {
     @Override
     public APIResponseDto getParfumById(Long id) {
         Parfum parfum =parfumRepository.findById(id).get();
+        String dname;
        /* MarqueDto marqueDto = webClient.get()
                 .uri("http://localhost:8090/api/marques/"+parfum.getMarqCode())
                 .retrieve()
                 .bodyToMono(MarqueDto.class)
                 .block();*/
         MarqueDto marqueDto= apiClient.getMarqByCode(parfum.getMarqCode());
+        if(marqueDto==null)
+            dname="NOT AVAILABLE";
+        else
+            dname=marqueDto.getMarqName();
         ParfumDto parfumDto =new ParfumDto(parfum.getId(),
                 parfum.getNomParfum(),
                 parfum.getMarqCode(),
-                marqueDto.getMarqName()
+                dname
         );
         APIResponseDto apiResponseDto = new APIResponseDto();
         apiResponseDto.setParfumDto(parfumDto);

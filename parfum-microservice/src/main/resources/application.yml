@@ -1,11 +1,11 @@
 server:
   port: 8091
 spring:
-  rabbitmq:
-    host: "localhost"
-    port: 5672
-    username: "guest"
-    password: "guest"
+#  rabbitmq:
+#    host: "localhost"
+#    port: 5672
+#    username: "guest"
+#    password: "guest"
   config:
     import: optional:configserver:${CONFIG_SERVICE_URL:http://localhost:9999}
   application:
@@ -20,6 +20,9 @@ spring:
     hibernate:
       ddl-auto: update
   cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
     config:
       enabled: true
     discovery:
@@ -28,6 +31,16 @@ eureka:
   client:
     service-url:
       defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: localhost
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      permittedNumberOfCallsInHalfOpenState: 2
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000
 management:
   endpoints:
     web:

@@ -13,7 +13,7 @@ public class GatewayserverApplication {
         SpringApplication.run(GatewayserverApplication.class, args);
     }
 
-    /*@Bean
+    @Bean
     public RouteLocator MyRouteConfig(RouteLocatorBuilder routeLocatorBuilder)
     {
         return routeLocatorBuilder.routes()
@@ -22,8 +22,11 @@ public class GatewayserverApplication {
                         .uri("lb://MARQUE"))
                 .route(p -> p
                         .path("/api/parfums/**")
+                        .filters( f -> f.circuitBreaker(config ->
+                                config.setName("parfumCircuitBreaker")
+                                        .setFallbackUri("forward:/contactAdmin")))
                         .uri("lb://PARFUM"))
                 .build();
-    }*/
+    }
 
 }

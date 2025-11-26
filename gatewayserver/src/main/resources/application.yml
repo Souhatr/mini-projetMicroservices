@@ -15,15 +15,15 @@ spring:
             locator:
               enabled: false
               lower-case-service-id: true
-          routes:
-            - id: r1
-              uri: lb://MARQUE
-              predicates:
-                - Path= /api/marques/**
-            - id: r2
-              uri: lb://PARFUM
-              predicates:
-                - Path= /api/parfums/**
+#          routes:
+#            - id: r1
+#              uri: lb://MARQUE
+#              predicates:
+#                - Path= /api/marques/**
+#            - id: r2
+#              uri: lb://PARFUM
+#              predicates:
+#                - Path= /api/parfums/**
 management:
   endpoints:
     web:
@@ -40,3 +40,10 @@ eureka:
       defaultZone: ${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}
       instance:
         prefer-ip-address: true
+resilience4j.circuitbreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      permittedNumberOfCallsInHalfOpenState: 2
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000
