@@ -24,6 +24,11 @@ spring:
 #              uri: lb://PARFUM
 #              predicates:
 #                - Path= /api/parfums/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: "http://localhost:8099/realms/master/protocol/openid-connect/certs"
 management:
   endpoints:
     web:
